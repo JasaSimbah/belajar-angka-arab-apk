@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Angka Bahasa Arab 1 - 100</title>
+
+  <!-- Tailwind CSS (dengan fallback CSS di bawah jika gagal dimuat) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              arabic: ['Amiri', 'Noto Sans Arabic', 'serif'],
+              arabicDigit: ['Noto Sans Arabic', 'Amiri', 'sans-serif'],
+            },
+            animation: {
+              'pulse-border': 'pulseBorder 1.5s infinite',
+            },
+            keyframes: {
+              pulseBorder: {
+                '0%, 100%': { boxShadow: '0 0 0 0 rgba(16, 185, 129, 0.5)' },
+                '50%': { boxShadow: '0 0 0 8px rgba(16, 185, 129, 0)' },
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .font-arabic {
+      font-family: 'Amiri', 'Noto Sans Arabic', serif;
+    }
+    .font-arabicDigit {
+      font-family: 'Noto Sans Arabic', 'Amiri', sans-serif;
+    }
+    .arabic-text {
+      line-height: 1.8;
+    }
+    .card-active {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+      transform: translateY(-2px);
+    }
+    @keyframes soundWave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .wave-bar {
+      animation: soundWave 0.6s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+
+    /* Fallback layout grid jika CDN Tailwind tidak termuat */
+    #numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      #numbers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+    @media (min-width: 768px) {
+      #numbers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      #numbers-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header & Bilah Kontrol Sticky -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+
+      <!-- Baris Atas: Judul & Status Suara -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="bg-emerald-600 text-white text-sm font-bold px-2.5 py-1 rounded-lg shadow-sm font-arabicDigit">١ - ١٠٠</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Belajar Angka Bahasa Arab</h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik kartu mana saja untuk mendengarkan pelafalan bahasa Arab secara langsung.</p>
+        </div>
+
+        <!-- Status Voice Engine -->
+        <div id="voice-status-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200 self-start md:self-auto">
+          <span id="voice-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="voice-status-text">Memeriksa dukungan suara Arab...</span>
+        </div>
+      </div>
+
+      <!-- Notifikasi Peringatan Fallback Suara -->
+      <div id="voice-warning-banner" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm flex items-start gap-2.5">
+        <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <div>
+          <p class="font-semibold">Suara Bahasa Arab TTS tidak terdeteksi di WebView/perangkat ini.</p>
+          <p class="mt-0.5 text-amber-700">Nada konfirmasi Web Audio tetap aktif saat kartu diklik. Untuk suara pelafalan penuh, buka di Chrome dan pasang paket suara Bahasa Arab di Google Text-to-Speech.</p>
+        </div>
+      </div>
+
+      <!-- Baris Kontrol Interaktif -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+
+        <!-- Input Pencarian Cepat -->
+        <div class="lg:col-span-4 relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari angka (misal: 25) atau kata (dua puluh)..."
+            class="w-full pl-9 pr-8 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          />
+          <button id="clear-search-btn" title="Hapus pencarian" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tombol Pemutaran & Kecepatan -->
+        <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
+          <button id="btn-autoplay" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95">
+            <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            </svg>
+            <span id="text-autoplay">Putar Berurutan</span>
+          </button>
+
+          <button id="btn-stop" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition active:scale-95">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd" />
+            </svg>
+            <span>Stop Suara</span>
+          </button>
+
+          <!-- Pilihan Kecepatan Bicara -->
+          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button id="speed-normal" data-rate="0.95" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-sm transition">
+              Normal
+            </button>
+            <button id="speed-slow" data-rate="0.6" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              Lambat
+            </button>
+          </div>
+        </div>
+
+        <!-- Pengaturan Tampilan Latihan -->
+        <div class="lg:col-span-3 flex items-center justify-start lg:justify-end gap-3 text-xs font-medium text-slate-700">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-200/70 transition">
+            <input type="checkbox" id="toggle-harakat" checked class="rounded text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5">
+            <span>Harakat</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-200/70 transition">
+            <input type="checkbox" id="toggle-latin" checked class="rounded text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5">
+            <span>Latin</span>
+          </label>
+        </div>
+
+      </div>
+
+      <!-- Navigasi Tab Kelompok Rentang Angka -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter Kelompok Rentang Angka">
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider shrink-0 mr-1">Kelompok:</span>
+        <button type="button" data-range="all" class="range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition">
+          Semua (1–100)
+        </button>
+        <button type="button" data-range="1-20" class="range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition">
+          1 – 20 <span class="font-arabicDigit opacity-80 ml-0.5">(١-٢٠)</span>
+        </button>
+        <button type="button" data-range="21-40" class="range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition">
+          21 – 40 <span class="font-arabicDigit opacity-80 ml-0.5">(٢١-٤٠)</span>
+        </button>
+        <button type="button" data-range="41-60" class="range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition">
+          41 – 60 <span class="font-arabicDigit opacity-80 ml-0.5">(٤١-٦٠)</span>
+        </button>
+        <button type="button" data-range="61-80" class="range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition">
+          61 – 80 <span class="font-arabicDigit opacity-80 ml-0.5">(٦١-٨٠)</span>
+        </button>
+        <button type="button" data-range="81-100" class="range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition">
+          81 – 100 <span class="font-arabicDigit opacity-80 ml-0.5">(٨١-١٠٠)</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Area Utama: Grid Kartu Angka -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Info Hasil Filter -->
+    <div id="filter-info" class="hidden mb-4 flex items-center justify-between text-sm text-slate-600 bg-white px-4 py-2.5 rounded-xl border border-slate-200">
+      <span id="filter-count-text">Menampilkan 100 angka</span>
+      <button id="reset-filter-link" class="text-emerald-600 font-semibold hover:underline">Tampilkan Semua</button>
+    </div>
+
+    <!-- Container Grid -->
+    <div id="numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+
+    <!-- State Kosong Saat Pencarian Tidak Ditemukan -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200 mt-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 text-slate-400 mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-slate-900">Angka tidak ditemukan</h3>
+      <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci angka (1-100) atau ejaan bahasa Indonesia yang lain.</p>
+    </div>
+
+  </main>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <span id="toast-message">Pesan notifikasi</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      <p>Aplikasi Interaktif Belajar Angka Bahasa Arab (١ - ١٠٠) &bull; Web Speech API + Fallback Audio</p>
+    </div>
+  </footer>
+
+  <script>
+    const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    function toArabicIndicDigits(num) {
+      return String(num)
+        .split('')
+        .map(d => ARABIC_DIGITS[parseInt(d, 10)])
+        .join('');
+    }
+
+    function removeHarakat(arabicStr) {
+      return arabicStr.replace(/[\u064B-\u065F\u0670]/g, '');
+    }
+
+    const UNITS_ARABIC = {
+      1: { ar: 'وَاحِدٌ', tr: 'Wāḥidun' },
+      2: { ar: 'اِثْنَانِ', tr: 'Itsnāni' },
+      3: { ar: 'ثَلَاثَةٌ', tr: 'Tsalātsatun' },
+      4: { ar: 'أَرْبَعَةٌ', tr: 'Arba‘atun' },
+      5: { ar: 'خَمْسَةٌ', tr: 'Khamsatun' },
+      6: { ar: 'سِتَّةٌ', tr: 'Sittatun' },
+      7: { ar: 'سَبْعَةٌ', tr: 'Sab‘atun' },
+      8: { ar: 'ثَمَانِيَةٌ', tr: 'Tsamāniyatun' },
+      9: { ar: 'تِسْعَةٌ', tr: 'Tis‘atun' }
+    };
+
+    const TEENS_ARABIC = {
+      10: { ar: 'عَشَرَةٌ', tr: '‘Asyaratun' },
+      11: { ar: 'أَحَدَ عَشَرَ', tr: 'Aḥada ‘asyara' },
+      12: { ar: 'اِثْنَا عَشَرَ', tr: 'Itsnā ‘asyara' },
+      13: { ar: 'ثَلَاثَةَ عَشَرَ', tr: 'Tsalātsata ‘asyara' },
+      14: { ar: 'أَرْبَعَةَ عَشَرَ', tr: 'Arba‘ata ‘asyara' },
+      15: { ar: 'خَمْسَةَ عَشَرَ', tr: 'Khamsata ‘asyara' },
+      16: { ar: 'سِتَّةَ عَشَرَ', tr: 'Sittata ‘asyara' },
+      17: { ar: 'سَبْعَةَ عَشَرَ', tr: 'Sab‘ata ‘asyara' },
+      18: { ar: 'ثَمَانِيَةَ عَشَرَ', tr: 'Tsamāniyata ‘asyara' },
+      19: { ar: 'تِسْعَةَ عَشَرَ', tr: 'Tis‘ata ‘asyara' }
+    };
+
+    const TENS_ARABIC = {
+      20: { ar: 'عِشْرُونَ', tr: '‘Isyrūna' },
+      30: { ar: 'ثَلَاثُونَ', tr: 'Tsalātsūna' },
+      40: { ar: 'أَرْبَعُونَ', tr: 'Arba‘ūna' },
+      50: { ar: 'خَمْسُونَ', tr: 'Khamsūna' },
+      60: { ar: 'سِتُّونَ', tr: 'Sittūna' },
+      70: { ar: 'سَبْعُونَ', tr: 'Sab‘ūna' },
+      80: { ar: 'ثَمَانُونَ', tr: 'Tsamānūna' },
+      90: { ar: 'تِسْعُونَ', tr: 'Tis‘ūna' },
+      100: { ar: 'مِائَةٌ', tr: 'Mi’atun' }
+    };
+
+    const ID_UNITS = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan'];
+
+    function getIndonesianWord(n) {
+      if (n === 100) return 'Seratus';
+      if (n === 10) return 'Sepuluh';
+      if (n === 11) return 'Sebelas';
+      if (n < 10) return ID_UNITS[n];
+      if (n < 20) return `${ID_UNITS[n - 10]} Belas`;
+
+      const tens = Math.floor(n / 10);
+      const unit = n % 10;
+      const tensStr = `${ID_UNITS[tens]} Puluh`;
+      return unit === 0 ? tensStr : `${tensStr} ${ID_UNITS[unit]}`;
+    }
+
+    function getArabicData(n) {
+      if (n >= 1 && n <= 9) return UNITS_ARABIC[n];
+      if (n >= 10 && n <= 19) return TEENS_ARABIC[n];
+      if (n === 100) return TENS_ARABIC[100];
+
+      const tens = Math.floor(n / 10) * 10;
+      const unit = n % 10;
+
+      if (unit === 0) {
+        return TENS_ARABIC[tens];
+      }
+
+      return {
+        ar: `${UNITS_ARABIC[unit].ar} وَ${TENS_ARABIC[tens].ar}`,
+        tr: `${UNITS_ARABIC[unit].tr} wa ${TENS_ARABIC[tens].tr.toLowerCase()}`
+      };
+    }
+
+    const NUMBERS_DATA = Array.from({ length: 100 }, (_, idx) => {
+      const num = idx + 1;
+      const arObj = getArabicData(num);
+      return {
+        number: num,
+        arabicDigit: toArabicIndicDigits(num),
+        arabicWithHarakat: arObj.ar,
+        arabicNoHarakat: removeHarakat(arObj.ar),
+        transliteration: arObj.tr,
+        indonesian: getIndonesianWord(num)
+      };
+    });
+
+    const state = {
+      activeNumber: null,
+      selectedRange: 'all',
+      speechRate: 0.95,
+      showHarakat: true,
+      showLatin: true,
+      isAutoPlaying: false,
+      autoPlayTimeout: null,
+      fallbackTimer: null,
+      speechToken: 0,
+      selectedVoice: null,
+      hasArabicVoice: false,
+      audioCtx: null
+    };
+
+    const dom = {
+      grid: document.getElementById('numbers-grid'),
+      rangeTabBtns: document.querySelectorAll('.range-tab-btn'),
+      searchInput: document.getElementById('search-input'),
+      clearSearchBtn: document.getElementById('clear-search-btn'),
+      filterInfo: document.getElementById('filter-info'),
+      filterCountText: document.getElementById('filter-count-text'),
+      resetFilterLink: document.getElementById('reset-filter-link'),
+      emptyState: document.getElementById('empty-state'),
+      btnAutoPlay: document.getElementById('btn-autoplay'),
+      textAutoPlay: document.getElementById('text-autoplay'),
+      btnStop: document.getElementById('btn-stop'),
+      speedBtns: document.querySelectorAll('.speed-btn'),
+      toggleHarakat: document.getElementById('toggle-harakat'),
+      toggleLatin: document.getElementById('toggle-latin'),
+      voiceStatusDot: document.getElementById('voice-status-dot'),
+      voiceStatusText: document.getElementById('voice-status-text'),
+      voiceWarningBanner: document.getElementById('voice-warning-banner'),
+      toast: document.getElementById('toast-notification'),
+      toastMessage: document.getElementById('toast-message')
+    };
+
+    function playFallbackTone(num, onCompleteCallback) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          if (!state.audioCtx) state.audioCtx = new AudioContext();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 440 + (num % 12) * 25;
+          gain.gain.setValueAtTime(0.08, state.audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + 0.22);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start();
+          osc.stop(state.audioCtx.currentTime + 0.23);
+        }
+      } catch (_) {}
+
+      state.fallbackTimer = setTimeout(() => {
+        if (!state.isAutoPlaying) setActiveCardVisual(null);
+        if (typeof onCompleteCallback === 'function') onCompleteCallback();
+      }, 750);
+    }
+
+    function initSpeechVoices() {
+      if (!('speechSynthesis' in window)) {
+        dom.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        dom.voiceStatusText.textContent = 'TTS tidak tersedia • Mode Nada Cadangan aktif';
+        dom.voiceWarningBanner.classList.remove('hidden');
+        return;
+      }
+
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) {
+          dom.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          dom.voiceStatusText.textContent = 'Suara TTS kosong • Mode Nada Cadangan aktif';
+          dom.voiceWarningBanner.classList.remove('hidden');
+          return;
+        }
+
+        const arSA = voices.find(v => v.lang && v.lang.toLowerCase().includes('ar-sa'));
+        const arEG = voices.find(v => v.lang && v.lang.toLowerCase().includes('ar-eg'));
+        const arAny = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+
+        state.selectedVoice = arSA || arEG || arAny || null;
+        state.hasArabicVoice = Boolean(state.selectedVoice);
+
+        if (state.hasArabicVoice) {
+          dom.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          dom.voiceStatusText.textContent = `Suara Aktif: ${state.selectedVoice.name} (${state.selectedVoice.lang})`;
+          dom.voiceWarningBanner.classList.add('hidden');
+        } else {
+          dom.voiceStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          dom.voiceStatusText.textContent = 'Suara Arab belum terinstal • Mode Nada Cadangan aktif';
+          dom.voiceWarningBanner.classList.remove('hidden');
+        }
+      };
+
+      loadVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+
+    function stopAllAudio(resetAutoPlay = true) {
+      state.speechToken++;
+      if (state.autoPlayTimeout) {
+        clearTimeout(state.autoPlayTimeout);
+        state.autoPlayTimeout = null;
+      }
+      if (state.fallbackTimer) {
+        clearTimeout(state.fallbackTimer);
+        state.fallbackTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (resetAutoPlay && state.isAutoPlaying) {
+        state.isAutoPlaying = false;
+        updateAutoPlayButtonUI();
+      }
+      setActiveCardVisual(null);
+    }
+
+    function speakArabicNumber(item, onCompleteCallback = null) {
+      state.speechToken++;
+      const currentToken = state.speechToken;
+      if (state.fallbackTimer) {
+        clearTimeout(state.fallbackTimer);
+        state.fallbackTimer = null;
+      }
+
+      setActiveCardVisual(item.number);
+      showToast(`${item.number} (${item.arabicDigit}) — ${item.transliteration} • ${item.indonesian}`);
+
+      if (!('speechSynthesis' in window) || !state.hasArabicVoice) {
+        playFallbackTone(item.number, onCompleteCallback);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(item.arabicWithHarakat);
+        utterance.lang = state.selectedVoice.lang || 'ar-SA';
+        utterance.voice = state.selectedVoice;
+        utterance.rate = state.speechRate;
+        utterance.pitch = 1.0;
+
+        let finished = false;
+        const finishOnce = () => {
+          if (finished || state.speechToken !== currentToken) return;
+          finished = true;
+          if (!state.isAutoPlaying) setActiveCardVisual(null);
+          if (typeof onCompleteCallback === 'function') onCompleteCallback();
+        };
+
+        utterance.onend = finishOnce;
+        utterance.onerror = (event) => {
+          if (state.speechToken !== currentToken) return;
+          if (event.error !== 'interrupted' && event.error !== 'canceled') {
+            playFallbackTone(item.number, onCompleteCallback);
+          } else {
+            finishOnce();
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (_) {
+        playFallbackTone(item.number, onCompleteCallback);
+      }
+    }
+
+    function toggleAutoPlay() {
+      if (state.isAutoPlaying) {
+        stopAllAudio(true);
+        showToast('Pemutaran berurutan dihentikan.');
+        return;
+      }
+
+      const visibleCards = getFilteredData();
+      if (visibleCards.length === 0) {
+        showToast('Tidak ada kartu angka untuk diputar.');
+        return;
+      }
+
+      stopAllAudio(false);
+      state.isAutoPlaying = true;
+      updateAutoPlayButtonUI();
+
+      let currentIndex = 0;
+
+      const playNext = () => {
+        if (!state.isAutoPlaying) return;
+        if (currentIndex >= visibleCards.length) {
+          stopAllAudio(true);
+          showToast('Selesai memutar semua angka!');
+          return;
+        }
+
+        const item = visibleCards[currentIndex];
+        const cardEl = document.getElementById(`card-${item.number}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        speakArabicNumber(item, () => {
+          if (!state.isAutoPlaying) return;
+          currentIndex++;
+          state.autoPlayTimeout = setTimeout(playNext, 450);
+        });
+      };
+
+      playNext();
+    }
+
+    function updateAutoPlayButtonUI() {
+      if (state.isAutoPlaying) {
+        dom.btnAutoPlay.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        dom.btnAutoPlay.classList.add('bg-amber-600', 'hover:bg-amber-700');
+        dom.textAutoPlay.textContent = 'Jeda Berurutan';
+      } else {
+        dom.btnAutoPlay.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+        dom.btnAutoPlay.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        dom.textAutoPlay.textContent = 'Putar Berurutan';
+      }
+    }
+
+    function getFilteredData() {
+      const query = dom.searchInput.value.trim().toLowerCase();
+
+      return NUMBERS_DATA.filter(item => {
+        if (state.selectedRange !== 'all') {
+          const [min, max] = state.selectedRange.split('-').map(Number);
+          if (item.number < min || item.number > max) return false;
+        }
+
+        if (!query) return true;
+        const matchNumber = String(item.number).includes(query);
+        const matchArabicDigit = item.arabicDigit.includes(query);
+        const matchIndonesian = item.indonesian.toLowerCase().includes(query);
+        const matchTranslit = item.transliteration.toLowerCase().includes(query);
+        return matchNumber || matchArabicDigit || matchIndonesian || matchTranslit;
+      });
+    }
+
+    function updateRangeTabsUI() {
+      dom.rangeTabBtns.forEach(btn => {
+        const isSelected = btn.dataset.range === state.selectedRange;
+        if (isSelected) {
+          btn.className = 'range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'range-tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition';
+        }
+      });
+    }
+
+    function renderGrid() {
+      const data = getFilteredData();
+      const query = dom.searchInput.value.trim();
+      const isRangeFiltered = state.selectedRange !== 'all';
+
+      if (query) {
+        dom.clearSearchBtn.classList.remove('hidden');
+      } else {
+        dom.clearSearchBtn.classList.add('hidden');
+      }
+
+      if (query || isRangeFiltered) {
+        dom.filterInfo.classList.remove('hidden');
+        const rangeLabel = isRangeFiltered ? `Kelompok ${state.selectedRange.replace('-', '–')}` : 'Semua (1–100)';
+        const queryLabel = query ? ` • Pencarian "${query}"` : '';
+        dom.filterCountText.textContent = `Menampilkan ${data.length} angka (${rangeLabel}${queryLabel})`;
+      } else {
+        dom.filterInfo.classList.add('hidden');
+      }
+
+      if (data.length === 0) {
+        dom.grid.innerHTML = '';
+        dom.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      dom.emptyState.classList.add('hidden');
+      const fragment = document.createDocumentFragment();
+
+      data.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.id = `card-${item.number}`;
+        card.setAttribute('aria-label', `Angka ${item.number}, ${item.indonesian}, bahasa Arabnya ${item.transliteration}`);
+
+        const isCurrentlyActive = state.activeNumber === item.number;
+        card.className = `group relative flex flex-col justify-between p-4 bg-white rounded-2xl border-2 border-slate-200/90 hover:border-emerald-400 hover:shadow-md transition-all duration-200 text-left focus:outline-none focus:ring-2 focus:ring-emerald-500 select-none ${isCurrentlyActive ? 'card-active animate-pulse-border' : ''}`;
+
+        const arabicDisplay = state.showHarakat ? item.arabicWithHarakat : item.arabicNoHarakat;
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center justify-center min-w-[2rem] h-7 px-2 rounded-lg bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 text-xs sm:text-sm font-bold transition-colors">
+              ${item.number}
+            </span>
+
+            <div class="speaker-indicator flex items-center justify-center w-7 h-7 rounded-full ${isCurrentlyActive ? 'bg-emerald-600 text-white' : 'bg-slate-50 text-slate-400 group-hover:text-emerald-600 group-hover:bg-emerald-50'} transition-colors">
+              ${isCurrentlyActive ? `
+                <div class="flex items-end gap-0.5 h-3.5">
+                  <span class="wave-bar w-0.5 bg-white rounded-full"></span>
+                  <span class="wave-bar w-0.5 bg-white rounded-full"></span>
+                  <span class="wave-bar w-0.5 bg-white rounded-full"></span>
+                </div>
+              ` : `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+              `}
+            </div>
+
+            <span class="font-arabicDigit text-xl sm:text-2xl font-bold text-emerald-700" dir="rtl">
+              ${item.arabicDigit}
+            </span>
+          </div>
+
+          <div class="w-full my-2 py-2 px-1 text-center bg-slate-50/70 group-hover:bg-emerald-50/40 rounded-xl transition-colors">
+            <p class="font-arabic arabic-text text-2xl sm:text-3xl font-bold text-slate-900" dir="rtl" lang="ar">
+              ${arabicDisplay}
+            </p>
+          </div>
+
+          <div class="w-full pt-1 text-center transition-opacity duration-200 ${state.showLatin ? 'opacity-100' : 'opacity-0 pointer-events-none'}">
+            <p class="text-xs sm:text-sm font-semibold text-emerald-700 truncate" title="${item.transliteration}">
+              ${item.transliteration}
+            </p>
+            <p class="text-xs text-slate-500 font-medium mt-0.5 truncate" title="${item.indonesian}">
+              ${item.indonesian}
+            </p>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (state.isAutoPlaying) {
+            state.isAutoPlaying = false;
+            updateAutoPlayButtonUI();
+          }
+          speakArabicNumber(item);
+        });
+
+        fragment.appendChild(card);
+      });
+
+      dom.grid.innerHTML = '';
+      dom.grid.appendChild(fragment);
+    }
+
+    function setActiveCardVisual(number) {
+      if (state.activeNumber !== null) {
+        const prevCard = document.getElementById(`card-${state.activeNumber}`);
+        if (prevCard) {
+          prevCard.classList.remove('card-active', 'animate-pulse-border');
+          const indicator = prevCard.querySelector('.speaker-indicator');
+          if (indicator) {
+            indicator.className = 'speaker-indicator flex items-center justify-center w-7 h-7 rounded-full bg-slate-50 text-slate-400 group-hover:text-emerald-600 group-hover:bg-emerald-50 transition-colors';
+            indicator.innerHTML = `
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            `;
+          }
+        }
+      }
+
+      state.activeNumber = number;
+
+      if (number !== null) {
+        const nextCard = document.getElementById(`card-${number}`);
+        if (nextCard) {
+          nextCard.classList.add('card-active', 'animate-pulse-border');
+          const indicator = nextCard.querySelector('.speaker-indicator');
+          if (indicator) {
+            indicator.className = 'speaker-indicator flex items-center justify-center w-7 h-7 rounded-full bg-emerald-600 text-white transition-colors';
+            indicator.innerHTML = `
+              <div class="flex items-end gap-0.5 h-3.5">
+                <span class="wave-bar w-0.5 bg-white rounded-full"></span>
+                <span class="wave-bar w-0.5 bg-white rounded-full"></span>
+                <span class="wave-bar w-0.5 bg-white rounded-full"></span>
+              </div>
+            `;
+          }
+        }
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      dom.toastMessage.textContent = msg;
+      dom.toast.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function initEventListeners() {
+      dom.rangeTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newRange = btn.dataset.range;
+          if (state.selectedRange === newRange) return;
+          stopAllAudio(true);
+          state.selectedRange = newRange;
+          updateRangeTabsUI();
+          renderGrid();
+        });
+      });
+
+      dom.searchInput.addEventListener('input', () => {
+        if (state.isAutoPlaying) stopAllAudio(true);
+        renderGrid();
+      });
+
+      dom.clearSearchBtn.addEventListener('click', () => {
+        dom.searchInput.value = '';
+        dom.searchInput.focus();
+        renderGrid();
+      });
+
+      dom.resetFilterLink.addEventListener('click', () => {
+        if (state.isAutoPlaying) stopAllAudio(true);
+        dom.searchInput.value = '';
+        state.selectedRange = 'all';
+        updateRangeTabsUI();
+        renderGrid();
+      });
+
+      dom.btnAutoPlay.addEventListener('click', toggleAutoPlay);
+      dom.btnStop.addEventListener('click', () => {
+        stopAllAudio(true);
+        showToast('Suara dihentikan.');
+      });
+
+      dom.speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speechRate = parseFloat(btn.dataset.rate);
+          dom.speedBtns.forEach(b => {
+            b.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm', 'font-semibold');
+            b.classList.add('text-slate-600', 'font-medium');
+          });
+          btn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+          showToast(`Kecepatan suara: ${btn.textContent.trim()}`);
+        });
+      });
+
+      dom.toggleHarakat.addEventListener('change', (e) => {
+        state.showHarakat = e.target.checked;
+        renderGrid();
+      });
+
+      dom.toggleLatin.addEventListener('change', (e) => {
+        state.showLatin = e.target.checked;
+        renderGrid();
+      });
+
+      window.addEventListener('beforeunload', () => {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      });
+    }
+
+    function bootApp() {
+      initSpeechVoices();
+      initEventListeners();
+      renderGrid();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
